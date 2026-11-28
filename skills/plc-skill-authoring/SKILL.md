@@ -3,7 +3,7 @@ name: plc-skill-authoring
 description: Write or improve a skill, workflow or prompt for TcAgent so that agents really follow it, and test it. Use when the user wants to create or change one of them.
 metadata:
   tcagent-inspired-by: open-source guides on writing for agents and on testing skills (see the failure first, clear completion criteria)
-  tcagent-version: "1"
+  tcagent-version: "2"
 ---
 # Writing skills and workflows
 
@@ -22,6 +22,9 @@ Choose the first one that can do the job.
 
 ## Writing
 
+- **Always in English**: Write ALL files you create or change for knowledge or configuration (lessons, skills, coding rules,
+  risk rules, workflows, prompts, briefs, knowledge sources, feedback reports, and the comments in these files) in English,
+  regardless of the answer language - teams in several countries share and merge them. Answer the user in their language.
 - **The description decides whether it is used**: say what it does and name each situation that should trigger it.
 - **Every step ends on a criterion** the agent can check: "each input is marked ok, wrong or not tested", not "check the inputs".
 - **Say what to do in the failure case**: what stops the work, and what the user is told.

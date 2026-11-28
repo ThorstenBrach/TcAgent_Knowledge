@@ -3,6 +3,13 @@
 The knowledge has its own version numbers, independent of TcAgent. Every version names the TcAgent version it needs, because skills
 and prompts use tools by name. Changes to `high` risk rules have their own section: they can fail a pipeline with `--fail-on high`.
 
+## [Unreleased]
+
+### Changed
+- `plc-skill-authoring` and `plc-retro`: knowledge and configuration files (lessons, skills, coding and risk rules, workflows,
+  prompts, briefs, knowledge sources, feedback reports) are always written in English, regardless of the answer language -
+  teams in several countries share and merge them. The README says so for this repository.
+
 ## [1.1.0] - 2026-11-08
 
 Needs TcAgent 0.53.0 or later (`tc_advisor`, `tcagent-requires-module`, the checkpoint `spec-ok`).

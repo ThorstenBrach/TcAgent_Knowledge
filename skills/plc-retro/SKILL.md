@@ -3,7 +3,7 @@ name: plc-retro
 description: Look back at a work session and propose what would make the next one better - a missing check, a rule, a lesson, a skill. Use when the user asks for a retrospective or what should be improved after a task.
 metadata:
   tcagent-inspired-by: the open-source session retrospective for coding agents (improve the environment, not only the code)
-  tcagent-version: "1"
+  tcagent-version: "2"
 ---
 # PLC retro
 
@@ -26,6 +26,10 @@ not have the same problem. Change nothing: only propose, the user decides.
 | Tool | a tool failed or was missing | `tc_feedback` |
 
 Prefer the top of the table: a check always works, an instruction has to be remembered.
+
+Write ALL files you create or change for knowledge or configuration (lessons, skills, coding rules, risk rules, workflows,
+prompts, briefs, knowledge sources, feedback reports, and the comments in these files) in English, regardless of the answer
+language - teams in several countries share and merge them. The proposals you show the user are in the answer language.
 
 3. Also look for what can go: rules and instructions that changed nothing in this session.
 4. Show the proposals to the user, most useful first, each with what happened, what to change and where. Write only what the
