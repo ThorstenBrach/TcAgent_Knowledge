@@ -5,6 +5,10 @@ and prompts use tools by name. Changes to `high` risk rules have their own secti
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-11-28
+
+Needs TcAgent 0.53.0 or later.
+
 ### Changed
 - `plc-skill-authoring` and `plc-retro`: knowledge and configuration files (lessons, skills, coding and risk rules, workflows,
   prompts, briefs, knowledge sources, feedback reports) are always written in English, regardless of the answer language -
