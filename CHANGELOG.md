@@ -5,6 +5,12 @@ and prompts use tools by name. Changes to `high` risk rules have their own secti
 
 ## [Unreleased]
 
+### Added
+- Skill `plc-sfc-step-chain`: build and restructure SFC step chains - N/J step names in steps of 10, transitions that only
+  compare `_retVal`, embedded step actions instead of IEC actions with qualifier N, a timeout on every wait, main flow left and
+  jumps to the right, wrapped step comments; example chart and a PLCopen fallback for TcAgent versions whose `tc_sfc write`
+  cannot attach new embedded actions yet.
+
 ## [1.2.0] - 2026-11-28
 
 Needs TcAgent 0.53.0 or later.
