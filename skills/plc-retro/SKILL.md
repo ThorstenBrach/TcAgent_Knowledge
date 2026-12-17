@@ -1,6 +1,6 @@
 ---
 name: plc-retro
-description: Look back at a work session and propose what would make the next one better - a missing check, a rule, a lesson, a skill. Use when the user asks for a retrospective or what should be improved after a task.
+description: Look back at a work session and propose what would make the next one better - a missing check, a rule, a lesson, a skill. Use when the user asks for a retrospective or what should be improved after a task. Not for a review of the code itself (plc-code-review).
 metadata:
   tcagent-inspired-by: the open-source session retrospective for coding agents (improve the environment, not only the code)
   tcagent-version: "2"

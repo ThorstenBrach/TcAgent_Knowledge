@@ -1,6 +1,6 @@
 ---
 name: plc-debugging
-description: Find the cause of a PLC malfunction before changing code - pin down the symptom, reproduce and measure online, name the root cause, then fix and verify. Use when the user reports wrong behaviour, a fault, a hanging sequence, a wrong value or an exception at runtime.
+description: Find the cause of a PLC malfunction before changing code - pin down the symptom, reproduce and measure online, name the root cause, then fix and verify. Use when the user reports wrong behaviour, a fault, a hanging sequence, a wrong value or an exception at runtime. Not for compiler errors (plc-fix-compile); to also repair the fault, start the workflow bug-fix.
 metadata:
   tcagent-inspired-by: the open-source "systematic debugging" method (no fix without a root cause)
   tcagent-version: "2"

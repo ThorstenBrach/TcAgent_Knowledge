@@ -6,10 +6,31 @@ and prompts use tools by name. Changes to `high` risk rules have their own secti
 ## [Unreleased]
 
 ### Added
+- Skill `plc-st-semantics`: how ST and the runtime really behave where compiled code still fails on the machine - references and
+  pointers, FB_init/FB_reinit/FB_exit and online change, RETAIN/PERSISTENT, data shared between tasks, `__NEW`/`__DELETE`,
+  array bounds and strings, short-circuit and number ranges, interfaces and properties. One topic file per area, loaded only
+  when needed; facts such as task, build and settings are read from the project instead of assumed; test tasks included.
+- `plc-st-patterns`: `references/async-contracts.md` - asynchronous blocks differ (no Done, CommandAborted, Enable/Valid
+  readers, file and ADS blocks); read the contract before adapting `async_call.st`.
 - Skill `plc-sfc-step-chain`: build and restructure SFC step chains - N/J step names in steps of 10, transitions that only
   compare `_retVal`, embedded step actions instead of IEC actions with qualifier N, a timeout on every wait, main flow left and
   jumps to the right, wrapped step comments; example chart and a PLCopen fallback for TcAgent versions whose `tc_sfc write`
   cannot attach new embedded actions yet.
+
+### Changed
+- Skill descriptions end with "Not for ...", so a skill is not loaded for a task where another one fits; `plc-skill-authoring`
+  asks for it.
+- `plc-fix-compile`: a baseline of the errors that were there before; errors are reported as new, already there or unclear, and
+  an older result never counts after a change.
+- `plc-code-review`: checks for language traps (`plc-st-semantics`), for settings read from the project instead of assumed, and
+  for symbols that only exist in another PLC project.
+- `plc-multi-review` and workflow `project-review`: what to hand to a subagent and what it must return.
+- Workflows `new-feature`, `bug-fix`, `refactoring`, `library-update`: the final report says how far each change is proven
+  (read, checked, built, unit-tested, operator-tested, tested on the target or at the machine). `refactoring` proves a rename by
+  an empty search for the old name; `library-update` keeps installed, referenced, documented and licensed apart;
+  `io-commissioning` pairs variables and channels by direction and size, never by name alone, and reads the links back.
+- Code examples (`plc-st-patterns`, `plc-sfc-step-chain`): 2 spaces indent instead of tabs, THEN on its own line, every condition
+  in brackets.
 
 ## [1.2.0] - 2026-11-28
 

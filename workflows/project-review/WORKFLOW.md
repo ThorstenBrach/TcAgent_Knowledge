@@ -22,7 +22,8 @@ tools first and spend the deep reading on the few places that matter. Follow the
    with the reason for each, options "as proposed" and "change it" - wait for the answer before step 5. Without a person (a
    run without a window) choose them yourself and name them in the report.
 5. **deep** – Review each hotspot with the skill `plc-code-review`, one object at a time, with what step 3 found about it.
-   Prove each finding with code and place; stop after 3 rounds without new findings per object.
+   Prove each finding with code and place; stop after 3 rounds without new findings per object. If your client can run
+   subagents, a hotspot can go to one, with the hand-over of `plc-multi-review`; never two at once on the same object.
 6. **cross-cutting** – Check across the project: online change (`PERSISTENT`, pointers and references, instance data that
    moves), error handling and acknowledging, operating modes and their transitions, start-up after a power cycle, the
    structure the coding rules ask for.

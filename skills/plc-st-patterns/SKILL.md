@@ -1,9 +1,9 @@
 ---
 name: plc-st-patterns
-description: Proven Structured Text patterns for recurring control logic - latch with priority, edge counter, hysteresis, debounce, wait with timeout, timed sequence, shift register, asynchronous call. Use when writing such logic, to start from a compiled pattern instead of from nothing.
+description: Proven Structured Text patterns for recurring control logic - latch with priority, edge counter, hysteresis, debounce, wait with timeout, timed sequence, shift register, asynchronous call. Use when writing such logic, to start from a compiled pattern instead of from nothing. Not for SFC step chains or for edits that do not add such logic.
 metadata:
   tcagent-inspired-by: the open-source idea of verified skeletons for generated PLC logic
-  tcagent-version: "1"
+  tcagent-version: "2"
 ---
 # ST patterns
 
@@ -22,6 +22,6 @@ block for it, or a library has one, use that instead. Show the user which patter
 | `wait_timeout.st` | Waiting for a signal in a sequence | Every wait has a timeout and a defined error |
 | `timed_sequence.st` | Step sequence with an error state | `ELSE` catches invalid steps; every step can be left |
 | `shift_register.st` | Tracking parts on a conveyor | Shift on the edge of the clock; check the array bounds |
-| `async_call.st` | Calling a block with Execute, Busy, Done, Error | Execute stays `TRUE` until Done or Error, one clean edge per job |
+| `async_call.st` | Calling a block with Execute, Busy, Done, Error | Execute stays `TRUE` until Done or Error, one clean edge per job. Many blocks differ (no Done, CommandAborted, Enable/Valid): read `references/async-contracts.md` and the block's interface first |
 
 After adapting a pattern go through the skill `plc-spec-review`, then `tc_check`.

@@ -1,9 +1,9 @@
 ---
 name: plc-multi-review
-description: Review important PLC code from several separate views - safety of the machine, runtime behaviour, standards - and bring the findings together. Costs more than a normal review. Use only when the user asks for it, or for a critical change before release.
+description: Review important PLC code from several separate views - safety of the machine, runtime behaviour, standards - and bring the findings together. Costs more than a normal review. Use only when the user asks for it, or for a critical change before release. Not for an everyday review (plc-code-review).
 metadata:
   tcagent-inspired-by: the open-source multi-perspective review pattern (separate views, then one result)
-  tcagent-version: "1"
+  tcagent-version: "2"
 ---
 # Review from several views
 
@@ -18,6 +18,12 @@ Each view reads the objects (`tc_plc_read`), and the skill `plc-code-review` for
   to a safe state. Interfaces to safety logic only: the safety logic itself is not reviewed or changed here.
 - **Runtime**: tasks and cycle time, access from several tasks, online change, persistence, memory, communication that can hang.
 - **Standards**: coding rules (`tc_coding_rules`), risk rules (`tc_doc action=risks`), names, comments, tests, the requirement.
+
+## Hand-over to a subagent
+
+A subagent sees only what you give it. Pass: the objects (tree paths), the scope, the one question of its view, the coding rules
+and facts you already read (tasks, TwinCAT build, the requirement), and the answer language. Ask back for: each finding with
+object, line, severity, the evidence, and whether it was proven by reading the code. A subagent changes nothing.
 
 ## Bring it together
 

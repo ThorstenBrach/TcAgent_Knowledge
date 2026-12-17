@@ -8,24 +8,24 @@ Idle, start, wait for a part with a timeout, work, error step. Names are example
 // Step chain convention: each step's embedded action sets _retVal every cycle;
 // the transitions after a step only compare _retVal, so exactly one of them is TRUE.
 VAR
-    /// result of the active step action, compared by the transitions
-    _retVal : DINT;
-    /// error cause, latched by the step that detected it, cleared by Reset in the error step
-    ErrorCause : DINT;
+  /// result of the active step action, compared by the transitions
+  _retVal : DINT;
+  /// error cause, latched by the step that detected it, cleared by Reset in the error step
+  ErrorCause : DINT;
 END_VAR
 VAR CONSTANT
-    /// step finished, go on in the main flow
-    OK : DINT := 0;
-    /// step still working
-    RUNNING : DINT := 1;
-    /// to the error step
-    JUMP1 : DINT := 101;
-    /// back to idle on stop
-    JUMP2 : DINT := 102;
-    /// error cause: no part arrived in time
-    PART_TIMEOUT : DINT := 1;
-    /// error cause: work took too long
-    WORK_TIMEOUT : DINT := 2;
+  /// step finished, go on in the main flow
+  OK : DINT := 0;
+  /// step still working
+  RUNNING : DINT := 1;
+  /// to the error step
+  JUMP1 : DINT := 101;
+  /// back to idle on stop
+  JUMP2 : DINT := 102;
+  /// error cause: no part arrived in time
+  PART_TIMEOUT : DINT := 1;
+  /// error cause: work took too long
+  WORK_TIMEOUT : DINT := 2;
 END_VAR
 ```
 
@@ -89,72 +89,72 @@ sits in the right branch of the initial step.
 ```
 // step J000 (idle): done on Start; an active error leads to the error step
 _retVal := RUNNING;
-IF ErrorActive
+IF (ErrorActive)
 THEN
-    _retVal := JUMP1;
-ELSIF StartRequest
+  _retVal := JUMP1;
+ELSIF (StartRequest)
 THEN
-    _retVal := OK;
+  _retVal := OK;
 END_IF
 ```
 
 ```
 // step N010 (start conveyor): done when the conveyor runs at velocity
 _retVal := RUNNING;
-IF ErrorActive
+IF (ErrorActive)
 THEN
-    _retVal := JUMP1;
-ELSIF ConveyorInVelocity
+  _retVal := JUMP1;
+ELSIF (ConveyorInVelocity)
 THEN
-    _retVal := OK;
-ELSIF StopRequest
+  _retVal := OK;
+ELSIF (StopRequest)
 THEN
-    _retVal := JUMP2;
+  _retVal := JUMP2;
 END_IF
 ```
 
 ```
 // step J020 (wait for part): done when the part sensor reports a part; error after PartTimeout
 _retVal := RUNNING;
-IF ErrorActive
+IF (ErrorActive)
 THEN
-    _retVal := JUMP1;
-ELSIF PartPresent
+  _retVal := JUMP1;
+ELSIF (PartPresent)
 THEN
-    _retVal := OK;
-ELSIF J020.T > PartTimeout
+  _retVal := OK;
+ELSIF (J020.T > PartTimeout)
 THEN
-    ErrorCause := PART_TIMEOUT;
-    _retVal := JUMP1;
-ELSIF StopRequest
+  ErrorCause := PART_TIMEOUT;
+  _retVal := JUMP1;
+ELSIF (StopRequest)
 THEN
-    _retVal := JUMP2;
+  _retVal := JUMP2;
 END_IF
 ```
 
 ```
 // step N030 (work): done when the work is finished, error when it takes longer than WorkTimeout
 _retVal := RUNNING;
-IF ErrorActive
+IF (ErrorActive)
 THEN
-    _retVal := JUMP1;
-ELSIF WorkDone
+  _retVal := JUMP1;
+ELSIF (WorkDone)
 THEN
-    _retVal := OK;
-ELSIF N030.T > WorkTimeout
+  _retVal := OK;
+ELSIF (N030.T > WorkTimeout)
 THEN
-    ErrorCause := WORK_TIMEOUT;
-    _retVal := JUMP1;
+  ErrorCause := WORK_TIMEOUT;
+  _retVal := JUMP1;
 END_IF
 ```
 
 ```
 // step J040 (error): outputs off (Cyclic); done when Reset clears the error
 _retVal := RUNNING;
-IF ResetRequest
+IF (ResetRequest)
 THEN
-    ErrorCause := 0;
-    _retVal := OK;
+  ErrorCause := 0;
+  _retVal := OK;
 END_IF
 ```
 

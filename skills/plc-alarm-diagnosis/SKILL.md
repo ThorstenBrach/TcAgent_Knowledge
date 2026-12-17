@@ -1,6 +1,6 @@
 ---
 name: plc-alarm-diagnosis
-description: Find the likely fault from an alarm or event log - cleaned timeline, first cause, match with known fault patterns, a result with evidence. Use when the user gives an alarm export or event log and asks what happened.
+description: Find the likely fault from an alarm or event log - cleaned timeline, first cause, match with known fault patterns, a result with evidence. Use when the user gives an alarm export or event log and asks what happened. Not for a fault without a log (use plc-debugging).
 metadata:
   tcagent-inspired-by: the open-source pattern of log-based, advisory fault diagnosis (read only, evidence for every claim)
   tcagent-version: "1"

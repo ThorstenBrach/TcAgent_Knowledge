@@ -31,5 +31,5 @@ Follow the steps in order. Mark each one done with `tc_workflow action=step`; sk
    and say so. Take results from the output of `tc_test_run`.
 9. **review** – Load the skill `plc-code-review` and check the change. Look for the same fault in similar places
    (`tc_plc_search`).
-10. **save** – `tc_save`. Tell the user the cause, the change, how it was proven, and what was not tested. Record a lesson if
+10. **save** – `tc_save`. Say for each change how far it is proven: read, checked, built, unit-tested, operator-tested, tested on the target or at the machine. Tell the user the cause, the change, how it was proven, and what was not tested. Record a lesson if
     the cause was not obvious (`tc_lessons action=add`, after the user agreed).

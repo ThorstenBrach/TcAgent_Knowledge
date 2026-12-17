@@ -1,13 +1,19 @@
 ---
 name: plc-fix-compile
-description: Fix compiler errors of a TwinCAT PLC project step by step, with a limit of rounds. Use when tc_check or tc_build reports errors and the user asked for the code to be fixed.
+description: Fix compiler errors of a TwinCAT PLC project step by step, with a limit of rounds. Use when tc_check or tc_build reports errors and the user asked for the code to be fixed. Not for wrong behaviour at run time (plc-debugging).
 metadata:
   tcagent-inspired-by: the open-source repair loop for generated PLC code (first error first, limited rounds)
-  tcagent-version: "1"
+  tcagent-version: "2"
 ---
 # Fix compile errors
 
 Fix only what the user asked to change. If you came across the errors while doing something else, report them and ask.
+
+## Baseline
+
+If the project had errors before your change, run `tc_check` once before you change anything and keep the list. At the end, sort
+every error into new (from your change), already there before, or unclear, and fix only the new ones unless the user asks for
+more. Never report an older result as the current one: after any change, only a new `tc_check` counts.
 
 ## Loop
 
@@ -35,4 +41,5 @@ best guess. Check known cases first: `tc_lessons action=search query=<error code
 
 ## Done
 
-Done when `tc_check` shows 0 errors. Name the warnings that are new, and what you changed and why.
+Done when `tc_check` shows 0 errors, or 0 new ones against the baseline. Name the warnings that are new, the errors that were
+there before, and what you changed and why. 0 errors proves that the code compiles, not that it does the right thing.

@@ -15,7 +15,8 @@ Follow the steps in order. Mark each one done with `tc_workflow action=step`; sk
 2. **differences** – Read the release notes if there are any (`tc_docs`). Compare with `tc_lib_signatures source=doc version=<version>`
    for each version, for the symbols the project uses (`tc_plc_search`, `tc_find_references`): changed inputs and outputs, removed
    members, other default values. Check in the output that it is really the version you asked for. Same interfaces do not prove same
-   behaviour: without release notes say that it is unknown. Done when each used symbol is marked same or changed.
+   behaviour: without release notes say that it is unknown. Keep apart what you know: installed, referenced by this PLC project,
+   documented, and licensed and configured on the target are four different facts. Done when each used symbol is marked same or changed.
 3. **plan** – Show the user what has to change in the code, and what can change in behaviour without a compiler error. Wait for
    their agreement. If the user only wanted the plan, end here with `tc_workflow action=finish abort=true` and say so. Other libraries may depend
    on this one: name the ones you know, no tool lists them.
@@ -24,5 +25,5 @@ Follow the steps in order. Mark each one done with `tc_workflow action=step`; sk
 6. **build** (requires: build-ok) – `tc_build`.
 7. **tests** – `tc_test_run`. For behaviour the tests do not cover, list what the user has to check at the machine.
 8. **lock** – If the project uses a lock file, update it (`tc_library_lock`).
-9. **save** – `tc_save`. Tell the user the versions, what changed, and that a library change needs an activation or a full load
+9. **save** – `tc_save`. Say for each change how far it is proven: read, checked, built, unit-tested, operator-tested, tested on the target or at the machine. Tell the user the versions, what changed, and that a library change needs an activation or a full load
    (workflow `safe-activation`). Keep the way back: the old version number.

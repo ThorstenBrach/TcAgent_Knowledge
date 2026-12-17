@@ -1,9 +1,9 @@
 ---
 name: plc-code-review
-description: Review PLC code or a change systematically - static risks, coding and risk rules, and a TwinCAT checklist (tasks and cycle time, access from several tasks, persistence, I/O links, online change, safety interfaces) - and report findings with their location. Use when the user asks for a review, before activating larger changes, or when a change touches shared data.
+description: Review PLC code or a change systematically - static risks, coding and risk rules, and a TwinCAT checklist (tasks and cycle time, access from several tasks, persistence, I/O links, online change, safety interfaces) - and report findings with their location. Use when the user asks for a review, before activating larger changes, or when a change touches shared data. Not for a review from several separate views (plc-multi-review) or of a whole project (workflow project-review).
 metadata:
   tcagent-inspired-by: open-source code review methods (structured checklist, findings with location and severity)
-  tcagent-version: "2"
+  tcagent-version: "3"
 ---
 # PLC code review
 
@@ -41,6 +41,12 @@ For each object:
 - **Online change** – changes that break an online change (moved or renamed variables of running instances).
 - **Safety** – interfaces to safety logic only read and documented; safety logic itself is never changed here.
 - **Tests and comments** – public methods and inputs/outputs commented (`///`), important behaviour covered by TcUnit.
+- **Language traps** – references and pointers, lifecycle methods, remanent data, data shared between tasks, dynamic memory,
+  bounds, conversions, interfaces: load the skill `plc-st-semantics` and the topic files that apply.
+- **Settings** – where correctness depends on a setting (task cycle, persistent handling, pointer moving on online change), read
+  the real value from the project or ask; a default from a manual is not a finding and not a proof.
+- **Several PLC projects** – a symbol that only exists in another PLC project of the solution is not visible here; check with
+  `tc_goto_definition` from the object under review.
 
 ## 4. Report
 

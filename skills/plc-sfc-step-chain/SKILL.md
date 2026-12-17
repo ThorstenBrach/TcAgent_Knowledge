@@ -1,6 +1,6 @@
 ---
 name: plc-sfc-step-chain
-description: Build or restructure an SFC step chain in TwinCAT 3 with fixed conventions - N/J step names in steps of 10, transitions that only compare _retVal, embedded step actions instead of IEC N actions, a timeout on every wait, main flow left and jumps to the right, wrapped step comments. Use when the user asks for a new step chain or sequence in SFC, or to change, extend, renumber or clean up an existing SFC POU.
+description: Build or restructure an SFC step chain in TwinCAT 3 with fixed conventions - N/J step names in steps of 10, transitions that only compare _retVal, embedded step actions instead of IEC N actions, a timeout on every wait, main flow left and jumps to the right, wrapped step comments. Use when the user asks for a new step chain or sequence in SFC, or to change, extend, renumber or clean up an existing SFC POU. Not for step sequences the user wants in ST (plc-st-patterns).
 metadata:
   tcagent-inspired-by: field practice with SFC step chains in machine building
   tcagent-version: "1"
@@ -24,19 +24,19 @@ too (Cyclic action, HMI texts, tests) - find them with `tc_plc_search`.
 // Step chain convention: each step's embedded action sets _retVal every cycle;
 // the transitions after a step only compare _retVal, so exactly one of them is TRUE.
 VAR
-    /// result of the active step action, compared by the transitions
-    _retVal : DINT;
+  /// result of the active step action, compared by the transitions
+  _retVal : DINT;
 END_VAR
 VAR CONSTANT
-    /// step finished, go on in the main flow
-    OK : DINT := 0;
-    /// step still working
-    RUNNING : DINT := 1;
-    /// first alternative exit, e.g. to the error step
-    JUMP1 : DINT := 101;
-    /// second alternative exit, e.g. back to idle on stop
-    JUMP2 : DINT := 102;
-    // JUMP3 := 103 ... as needed
+  /// step finished, go on in the main flow
+  OK : DINT := 0;
+  /// step still working
+  RUNNING : DINT := 1;
+  /// first alternative exit, e.g. to the error step
+  JUMP1 : DINT := 101;
+  /// second alternative exit, e.g. back to idle on stop
+  JUMP2 : DINT := 102;
+  // JUMP3 := 103 ... as needed
 END_VAR
 ```
 
@@ -45,21 +45,21 @@ step therefore exclude each other, because `_retVal` holds one value.
 
 **3. Embedded step actions, not IEC action boxes.** Each step has its embedded action `_a<Step>_active` (e.g. `_aN010_active`),
 inside the step, not an action box with qualifier N. Why: an IEC N action runs one more cycle after its step is left and can
-overwrite `_retVal` of the next step; an embedded action runs only while its step is active. Pattern (THEN on its own line for
-multi-line IFs, English comments):
+overwrite `_retVal` of the next step; an embedded action runs only while its step is active. Pattern (conditions in brackets,
+THEN on its own line, 2 spaces indent, English comments):
 
 ```
 // step N010 (start conveyor): done when the conveyor runs at velocity
 _retVal := RUNNING;
-IF ErrorActive
+IF (ErrorActive)
 THEN
-    _retVal := JUMP1;
-ELSIF ConveyorInVelocity
+  _retVal := JUMP1;
+ELSIF (ConveyorInVelocity)
 THEN
-    _retVal := OK;
-ELSIF StopRequest
+  _retVal := OK;
+ELSIF (StopRequest)
 THEN
-    _retVal := JUMP2;
+  _retVal := JUMP2;
 END_IF
 ```
 

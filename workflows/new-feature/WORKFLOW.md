@@ -17,7 +17,8 @@ Follow the steps in order. Mark each one done with `tc_workflow action=step`; sk
    `tc_find_references`). Show the user a short plan: which POUs, methods, DUTs and GVLs are new or changed, which
    interfaces change, which I/Os or tasks are touched. Wait for the user's agreement before writing code.
 3. **code** – Write the code with `tc_plc_write` / `tc_plc_create`, following the coding rules (names, comments, structure).
-   For logic with several conditions, check it with the skill `plc-spec-review` before you go on; for recurring logic see `plc-st-patterns`.
+   For logic with several conditions, check it with the skill `plc-spec-review` before you go on; for recurring logic see `plc-st-patterns`;
+   for references, lifecycle methods, remanent or shared data see `plc-st-semantics`.
    Keep the change as small as the plan; no unrelated reformatting.
 4. **check** – Pre-compile with `tc_check` first: it is fast and generates no code. Fix every compiler error it reports and
    repeat until it is clean - fix the cause, not the symptom. Stop after 3 rounds without progress (skill `plc-fix-compile`).
@@ -28,5 +29,5 @@ Follow the steps in order. Mark each one done with `tc_workflow action=step`; sk
    checkpoint: the user decides, also when the project has no tests yet. Say at the end what stayed untested.
 7. **review** – Load the skill `plc-code-review` and review the change against it. Fix the findings that are clearly
    wrong; list the others for the user.
-8. **save** – `tc_save`. Summarize for the user what was changed, what was not tested, and what they should check on the
+8. **save** – `tc_save`. Say for each change how far it is proven: read, checked, built, unit-tested, operator-tested, tested on the target or at the machine. Summarize for the user what was changed, what was not tested, and what they should check on the
    machine. If something was hard to find, record a lesson (`tc_lessons action=add`, after the user agreed).

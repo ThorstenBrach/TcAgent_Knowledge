@@ -1,6 +1,6 @@
 ---
 name: plc-spec-review
-description: Check written PLC logic against the requirement before the first test - coverage of inputs and outputs, limits, priorities, behaviour over cycles. Use after writing or changing logic with several conditions, a state machine or a sequence, before it is built or tested.
+description: Check written PLC logic against the requirement before the first test - coverage of inputs and outputs, limits, priorities, behaviour over cycles. Use after writing or changing logic with several conditions, a state machine or a sequence, before it is built or tested. Not for style or rule checks (plc-code-review).
 metadata:
   tcagent-inspired-by: the open-source self-check of generated PLC logic (a program that compiles can still miss the requirement)
   tcagent-version: "1"

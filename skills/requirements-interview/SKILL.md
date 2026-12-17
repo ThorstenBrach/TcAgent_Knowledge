@@ -1,6 +1,6 @@
 ---
 name: requirements-interview
-description: Clarify a machine function before writing PLC code - look things up in the project first, then ask the open decisions one question at a time with a recommended answer, end with a short specification. Use when the user asks for a new function, station, sequence, device integration or a larger change and decisions are still open.
+description: Clarify a machine function before writing PLC code - look things up in the project first, then ask the open decisions one question at a time with a recommended answer, end with a short specification. Use when the user asks for a new function, station, sequence, device integration or a larger change and decisions are still open. Not for a bug fix or a change whose behaviour is already fully specified.
 metadata:
   tcagent-inspired-by: the open-source "grill me" interview method (one question at a time, always with a recommendation)
   tcagent-version: "1"

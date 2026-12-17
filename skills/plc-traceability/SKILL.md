@@ -1,6 +1,6 @@
 ---
 name: plc-traceability
-description: Connect requirements with code and tests - numbered requirements, a test per requirement, a coverage table as proof. Use when a function needs a documented proof of what was required and tested, or when the user asks which requirement is covered.
+description: Connect requirements with code and tests - numbered requirements, a test per requirement, a coverage table as proof. Use when a function needs a documented proof of what was required and tested, or when the user asks which requirement is covered. Not for safety requirements, which follow the safety process of the project.
 metadata:
   tcagent-requires-module: test
   tcagent-inspired-by: the open-source practice of spec-driven development (stable requirement ids, one test per requirement)
