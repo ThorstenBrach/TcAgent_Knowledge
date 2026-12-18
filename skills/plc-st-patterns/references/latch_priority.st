@@ -1,5 +1,5 @@
 /// Start/stop latch: stop has priority over start.
-FUNCTION_BLOCK FB_LatchPriority
+FUNCTION_BLOCK LatchPriorityFB
 VAR_INPUT
   /// Start request
   Start : BOOL;

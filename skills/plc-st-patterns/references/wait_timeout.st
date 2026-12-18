@@ -1,5 +1,5 @@
 /// Waits for a signal with a timeout. Call it every cycle while Enable is TRUE.
-FUNCTION_BLOCK FB_WaitTimeout
+FUNCTION_BLOCK WaitTimeoutFB
 VAR_INPUT
   /// TRUE while waiting; FALSE resets
   Enable : BOOL;

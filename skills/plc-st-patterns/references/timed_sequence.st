@@ -1,5 +1,5 @@
 /// Step sequence with a timeout per step and an error state that every step can reach.
-FUNCTION_BLOCK FB_TimedSequence
+FUNCTION_BLOCK TimedSequenceFB
 VAR_INPUT
   /// Starts the sequence from Idle
   Start : BOOL;

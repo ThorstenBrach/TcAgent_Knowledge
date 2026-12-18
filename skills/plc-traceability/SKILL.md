@@ -4,7 +4,7 @@ description: Connect requirements with code and tests - numbered requirements, a
 metadata:
   tcagent-requires-module: test
   tcagent-inspired-by: the open-source practice of spec-driven development (stable requirement ids, one test per requirement)
-  tcagent-version: "1"
+  tcagent-version: "2"
 ---
 # Traceability
 
@@ -24,7 +24,7 @@ Keep it small: one file per function, in the project. It should help to answer "
 
 | Id | Requirement | Code | Test | Result | Date |
 |---|---|---|---|---|---|
-| R1 | Clamp opens within 2 s after Release | `FB_Clamp.Run` | `FB_Clamp_Test.WhenReleasedExpectOpenIn2s` | passed | 2026-11-07 |
+| R1 | Clamp opens within 2 s after Release | `ClampFB.Run` | `ClampTestFB.WhenReleasedExpectOpenIn2s` | passed | 2026-11-07 |
 
 6. **Check the table**: name each requirement without a test, each test without a requirement, and each failed test. Done when each
    row has a result or a reason why not.

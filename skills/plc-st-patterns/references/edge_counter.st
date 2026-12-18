@@ -1,5 +1,5 @@
 /// Counts rising edges up to MaxCount; Reset has priority.
-FUNCTION_BLOCK FB_EdgeCounter
+FUNCTION_BLOCK EdgeCounterFB
 VAR_INPUT
   /// Counted signal
   Pulse : BOOL;

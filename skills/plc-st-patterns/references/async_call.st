@@ -1,6 +1,6 @@
 /// Drives an asynchronous job with Execute, Busy, Done and Error: one edge per job, the result is kept until the next start.
 /// Connect Execute to the block that does the job, and feed its Busy and Error back.
-FUNCTION_BLOCK FB_AsyncCall
+FUNCTION_BLOCK AsyncCallFB
 VAR_INPUT
   /// Starts a job on a rising edge
   Start : BOOL;

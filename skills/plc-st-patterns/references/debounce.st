@@ -1,5 +1,5 @@
 /// Debounces an input: the output follows only after the input was stable for the set time.
-FUNCTION_BLOCK FB_Debounce
+FUNCTION_BLOCK DebounceFB
 VAR_INPUT
   /// Raw input
   Raw : BOOL;

@@ -1,5 +1,5 @@
 /// Two-point control: on below Low, off above High, between them the state stays.
-FUNCTION_BLOCK FB_Hysteresis
+FUNCTION_BLOCK HysteresisFB
 VAR_INPUT
   /// Measured value
   Value : LREAL;

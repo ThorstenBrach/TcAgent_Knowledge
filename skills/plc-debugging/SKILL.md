@@ -3,7 +3,7 @@ name: plc-debugging
 description: Find the cause of a PLC malfunction before changing code - pin down the symptom, reproduce and measure online, name the root cause, then fix and verify. Use when the user reports wrong behaviour, a fault, a hanging sequence, a wrong value or an exception at runtime. Not for compiler errors (plc-fix-compile); to also repair the fault, start the workflow bug-fix.
 metadata:
   tcagent-inspired-by: the open-source "systematic debugging" method (no fix without a root cause)
-  tcagent-version: "3"
+  tcagent-version: "4"
 ---
 # PLC debugging
 
@@ -36,7 +36,7 @@ ask the user for access or a recording. For a fault that comes rarely, aim at ma
 
 ## 3. Hypothesis and proof
 
-- Name one concrete cause ("step 30 waits for bDone, but bDone is reset in the same cycle by …").
+- Name one concrete cause ("step 30 waits for Done, but Done is reset in the same cycle by …").
 - Prove it with a measurement or by reading the code – not by trying a fix.
 - If the proof fails, go back to step 2 with the new information.
 

@@ -5,6 +5,11 @@ and prompts use tools by name. Changes to `high` risk rules have their own secti
 
 ## [Unreleased]
 
+### Changed
+- `plc-st-patterns`: the pattern blocks are named without type prefixes (`DebounceFB` instead of `FB_Debounce` ...), like
+  their variables; the skill tells the agent to apply the project's naming style from `tc_coding_rules` (TcAgent setting
+  "Naming style", needs TcAgent 0.64). Examples in `plc-debugging` and `plc-traceability` without prefixes.
+
 ### Added
 - Skill `plc-st-semantics`: how ST and the runtime really behave where compiled code still fails on the machine - references and
   pointers, FB_init/FB_reinit/FB_exit and online change, RETAIN/PERSISTENT, data shared between tasks, `__NEW`/`__DELETE`,

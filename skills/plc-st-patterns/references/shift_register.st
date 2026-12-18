@@ -1,5 +1,5 @@
 /// Tracks parts on a conveyor: one position per clock edge, the state of each part travels with it.
-FUNCTION_BLOCK FB_ShiftRegister
+FUNCTION_BLOCK ShiftRegisterFB
 VAR_INPUT
   /// One edge per position of the conveyor
   Clock : BOOL;
