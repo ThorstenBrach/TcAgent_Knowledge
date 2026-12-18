@@ -34,6 +34,20 @@ What follows from it:
 - Many lifecycle details changed between builds (pointer moving since 4026, related project settings). Check the build with
   `tc_twincat_version` before relying on one.
 
+## Attributes for initialisation and online change
+
+Read them where they are used, and add one only when the requirement needs it:
+
+| Attribute | Where | Effect |
+|---|---|---|
+| `{attribute 'call_after_init'}` | above the block and above one of its methods | That method runs after `FB_init` and after the values of the instance declaration were set, before the tasks start. The method has no `VAR_INPUT`. A block that extends such a block needs the attribute too; override the method and call `SUPER^` |
+| `{attribute 'init_on_onlchange'}` | above a variable or a block instance | Starts it again from its initial value at every online change. Not after a fast online change (code-only change), unless the project switches fast online change off |
+| `{attribute 'no_copy'}` | above a variable | The value is not copied into the moved instance at an online change, but initialised: for a pointer that would keep the old address |
+
+- `call_after_init` is the place for work that needs the values of the instance declaration, which `FB_init` does not see yet.
+- `init_on_onlchange` and `no_copy` lose a value at every online change: ask whether that is wanted, and say so in a comment.
+- Breakpoints in a `call_after_init` method may not stop as expected; test it with a TcUnit test or a value read afterwards.
+
 ## Proof
 
 A build does not run any lifecycle method. Name the events of the table that the change touches and how each was checked;

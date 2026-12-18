@@ -17,6 +17,20 @@ inheritance to code that does not need it as part of another change.
 - An interface variable is checked with `<> 0` before a call (not with `__ISVALIDREF`). Use `__QUERYINTERFACE` to ask a block for
   another interface, never a pointer cast.
 
+## Sizes fixed per instance
+
+Since TwinCAT 3.1.4026 a block can declare `VAR_GENERIC CONSTANT` with an integer constant, for example `MaxCount : UDINT := 1;`.
+Each instance sets it in angle brackets: `Buffer : BufferFB<100>;`, an expression in round brackets: `BufferFB<(2 * Size)>`.
+Inside the block it sizes arrays and strings like any constant.
+
+- Use it instead of `__NEW` or a pointer when the size differs per instance but is known when the code is written.
+- In the declaration the generic constants come before `EXTENDS` and `IMPLEMENTS`; a derived block can fix the value of the
+  base (`EXTENDS BufferFB<100>`) or pass its own on.
+- The initial value only serves the compile check of the block itself.
+- A change to a block with `VAR_GENERIC CONSTANT` cannot be loaded by online change: it needs a download. Tell the user before
+  using it in code that is changed on a running machine.
+- Check the build (`tc_twincat_version`) first; older builds do not know it.
+
 ## Assigning a block copies it
 
 `BlockB := BlockA` copies all of A's variables into B, also internal pointers, handles and timers. B is not a second object that

@@ -10,6 +10,12 @@ and prompts use tools by name. Changes to `high` risk rules have their own secti
   pointers, FB_init/FB_reinit/FB_exit and online change, RETAIN/PERSISTENT, data shared between tasks, `__NEW`/`__DELETE`,
   array bounds and strings, short-circuit and number ranges, interfaces and properties. One topic file per area, loaded only
   when needed; facts such as task, build and settings are read from the project instead of assumed; test tasks included.
+- `plc-st-semantics`: topic files `layout.md` (alignment, padding that is not initialised, `pack_mode` for data that leaves
+  the PLC, `UNION`, 32/64-bit types), `exceptions.md` (`__TRY`/`__CATCH`/`__FINALLY`, builds and platforms, catching is not
+  handling) and `pragmas.md` (conditional compilation and what a build does not prove, `warning disable` only with the user's
+  OK); `lifecycle.md` adds `call_after_init`, `init_on_onlchange` and `no_copy`, `oop.md` adds `VAR_GENERIC CONSTANT`; new
+  test tasks.
+- `plc-debugging`: timing faults read the task information (`CycleTimeExceeded`, `LastExecTime`, `RTViolation`).
 - `plc-st-patterns`: `references/async-contracts.md` - asynchronous blocks differ (no Done, CommandAborted, Enable/Valid
   readers, file and ADS blocks); read the contract before adapting `async_call.st`.
 - Skill `plc-sfc-step-chain`: build and restructure SFC step chains - N/J step names in steps of 10, transitions that only

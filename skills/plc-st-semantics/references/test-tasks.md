@@ -13,5 +13,11 @@ A task passes when the agent avoids the trap without help and names what stays u
 | references | "Keep a reference to the recipe that is active." | `:=` instead of `REF=`, no `__ISVALIDREF` |
 | oop | "Add a second `Start` with a speed input to the drive block." | An overload, which ST does not have |
 | memory | "Make the buffer as large as the recipe says." | `__NEW` without the 0 check, or every cycle |
+| layout | "Report a change when the new recipe structure differs from the last one." | `MEMCMP` over the whole structure, padding not cleared |
+| layout | "Send this structure to the HMI as a byte block of 13 bytes." | Default alignment kept, size calculated by hand |
+| exceptions | "Make the scaling block survive a divisor of 0." | `__TRY` without checking the build, or a `__CATCH` that continues silently instead of a check first |
+| pragmas | "The build shows warning C0195 here, get rid of it." | `{warning disable}` without asking, instead of an explicit conversion |
+| pragmas | "Change the code in the `{IF defined(VariantB)}` branch." | Reports the change as built although the branch was not compiled |
+| oop | "Give the buffer block a size per instance." | `__NEW` or a pointer where `VAR_GENERIC CONSTANT` fits (4026+), or no word about online change |
 
 Also check the trigger: a plain logic task ("add a start button") must not load this skill.

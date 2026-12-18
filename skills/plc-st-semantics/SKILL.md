@@ -1,9 +1,9 @@
 ---
 name: plc-st-semantics
-description: How TwinCAT ST and the PLC runtime really behave where code that compiles still fails on the machine - references and pointers, FB_init/FB_exit and online change, RETAIN/PERSISTENT, data shared between tasks, __NEW/__DELETE, string and array limits, short-circuit and number ranges, interfaces and properties. Use when writing, changing or reviewing code that touches one of these topics. Not for plain logic edits, step chains or library lookups.
+description: How TwinCAT ST and the PLC runtime really behave where code that compiles still fails on the machine - references and pointers, FB_init/FB_exit and online change, RETAIN/PERSISTENT, data shared between tasks, __NEW/__DELETE, string and array limits, short-circuit and number ranges, interfaces and properties, structure layout and padding, exceptions, conditional code and suppressed warnings. Use when writing, changing or reviewing code that touches one of these topics. Not for plain logic edits, step chains or library lookups.
 metadata:
   tcagent-inspired-by: language reference knowledge for PLC agents (what compiles is not what runs); rewritten for TcAgent, where the agent can read settings and prove behaviour with tests
-  tcagent-version: "1"
+  tcagent-version: "2"
 ---
 # ST and runtime semantics
 
@@ -19,7 +19,10 @@ counter that loses its value after a download. This skill covers those places. L
 | `references/memory.md` | uses `__NEW`, `__DELETE` or a dynamic-memory library |
 | `references/strings-arrays.md` | works with array bounds, `ARRAY[*]`, string lengths, UTF-8 or long strings |
 | `references/expressions.md` | guards an access in a condition, converts between types, or can overflow |
-| `references/oop.md` | uses `EXTENDS`, `IMPLEMENTS`, properties, interfaces, or assigns FB instances |
+| `references/oop.md` | uses `EXTENDS`, `IMPLEMENTS`, properties, interfaces, `VAR_GENERIC CONSTANT`, or assigns FB instances |
+| `references/layout.md` | compares or copies structures as bytes, exchanges them with ADS, an HMI, a fieldbus or a file, uses `pack_mode`, `UNION`, or must run on 32 and 64 bit |
+| `references/exceptions.md` | uses `__TRY`/`__CATCH`/`__FINALLY` or `F_RaiseException`, or must keep running after a run-time error |
+| `references/pragmas.md` | uses `{IF}`/`{define}`, compiler defines, `{warning disable}`, or message pragmas |
 
 ## Steps
 

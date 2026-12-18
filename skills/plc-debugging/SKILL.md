@@ -3,7 +3,7 @@ name: plc-debugging
 description: Find the cause of a PLC malfunction before changing code - pin down the symptom, reproduce and measure online, name the root cause, then fix and verify. Use when the user reports wrong behaviour, a fault, a hanging sequence, a wrong value or an exception at runtime. Not for compiler errors (plc-fix-compile); to also repair the fault, start the workflow bug-fix.
 metadata:
   tcagent-inspired-by: the open-source "systematic debugging" method (no fix without a root cause)
-  tcagent-version: "2"
+  tcagent-version: "3"
 ---
 # PLC debugging
 
@@ -25,6 +25,12 @@ ask the user for access or a recording. For a fault that comes rarely, aim at ma
 - Runtime state: `tc_plc_state`; messages of the runtime: `tc_errors kind=runtime`.
 - Current values: `ads_read` of the involved variables (state, step, inputs, outputs, timers).
 - Fast or intermittent effects: record with the scope (`tc_scope`) instead of single reads.
+- Timing faults (a value that is sometimes late, a step that is skipped, a watchdog): read the task's own information
+  `_TaskInfo[<task index>]` (namespace `TwinCAT_SystemInfoVarList`, index from `GETCURTASKINDEXEX()` in the code):
+  `CycleTimeExceeded` (the last cycle overran), `LastExecTime` (execution time of the last cycle, in 100 ns), `CycleTime`
+  (set cycle time, in 100 ns), `FirstCycle`, and `RTViolation` on a core shared with Windows. Compare with `tc_realtime`. An
+  overrun that only shows now and then needs a recording or a counter in the code, not one read. `CycleCount` is the counter of
+  the system task and can be shared with other projects: do not use it as the cycle count of this program.
 - Read the code path that sets the wrong value: `tc_plc_read`, `tc_find_references` (who writes it – also from other
   tasks?).
 
